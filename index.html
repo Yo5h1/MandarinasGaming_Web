@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mandarinas Gaming</title>
+  <meta name="description" content="Comunidad de esports y gaming con pasión por la competencia y el entretenimiento">
+  <link rel="icon" type="image/png" href="assets/icono.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+  <meta property="og:title" content="Mandarinas Gaming">
+  <meta property="og:description" content="Comunidad de esports y gaming con pasión por la competencia y el entretenimiento">
+  <meta property="og:image" content="assets/mandarina-G.png">
+  <meta property="og:url" content="https://mandarinasgaming.com">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    :root {
+      --orange: #ff7a00;
+      --orange-dim: #ff7a0022;
+      --orange-mid: #ff7a0066;
+      --bg-dark: #0f0f0f;
+      --bg-card: #17161a;
+    }
+
+    * { box-sizing: border-box; }
+    body { font-family: 'Rubik', sans-serif; background: var(--bg-dark); }
+
+    /* ── HERO ── */
+    .hero-section {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    /* Fondo con malla animada */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,122,0,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,122,0,0.06) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridShift 20s linear infinite;
+    }
+    @keyframes gridShift {
+      0%   { background-position: 0 0; }
+      100% { background-position: 50px 50px; }
+    }
+
+    /* Glow central */
+    .hero-glow {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(255,122,0,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Línea diagonal decorativa */
+    .hero-slash {
+      position: absolute;
+      top: 0; right: 0;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 60%, rgba(255,122,0,0.04) 100%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 2; text-align: center; padding: 2rem 1rem; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--orange);
+      border: 1px solid var(--orange-mid);
+      padding: 0.3rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      animation: fadeInDown 0.6s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      animation: fadeInUp 0.7s 0.1s ease both;
+    }
+    .hero-title span {
+      display: block;
+      background: linear-gradient(90deg, #ff7a00, #ffcc00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: #9ca3af;
+      max-width: 520px;
+      margin: 1.2rem auto 2.5rem;
+      line-height: 1.6;
+      animation: fadeInUp 0.7s 0.2s ease both;
+    }
+    .hero-sub em { color: var(--orange); font-style: normal; font-weight: 600; }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.7s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 3px;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.4s;
+    }
+    .btn-primary:hover { background: #e66c00; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,122,0,0.4); }
+    .btn-primary:hover::after { transform: translateX(100%); }
+
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.25s;
+    }
+    .btn-ghost:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: #4b5563;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: fadeIn 1s 1s ease both;
+    }
+    .scroll-hint .arrow { animation: bounce 1.5s infinite; }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(6px); }
+    }
+
+    /* ── VIDEO SECTION ── */
+    .video-section {
+      position: relative;
+      padding: 5rem 1rem;
+    }
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .section-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      color: #fff;
+      margin-bottom: 2.5rem;
+    }
+    .video-wrapper {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .video-frame {
+      border: 1px solid rgba(255,122,0,0.25);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(255,122,0,0.12), 0 24px 48px rgba(0,0,0,0.6);
+    }
+    /* Esquinas decorativas */
+    .corner {
+      position: absolute;
+      width: 20px; height: 20px;
+      border-color: var(--orange);
+      border-style: solid;
+      z-index: 2;
+    }
+    .corner-tl { top: -6px; left: -6px; border-width: 2px 0 0 2px; }
+    .corner-tr { top: -6px; right: -6px; border-width: 2px 2px 0 0; }
+    .corner-bl { bottom: -6px; left: -6px; border-width: 0 0 2px 2px; }
+    .corner-br { bottom: -6px; right: -6px; border-width: 0 2px 2px 0; }
+
+    /* ── GAME CARDS ── */
+    .games-section { padding: 5rem 1rem; }
+
+    .game-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .game-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,122,0,0.08), transparent);
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+    .game-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--orange), transparent);
+      transform: scaleX(0);
+      transition: transform 0.35s;
+    }
+    .game-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255,122,0,0.4);
+      box-shadow: 0 20px 48px rgba(255,122,0,0.15), 0 4px 12px rgba(0,0,0,0.5);
+    }
+    .game-card:hover::before { opacity: 1; }
+    .game-card:hover::after  { transform: scaleX(1); }
+    .game-card:hover .game-img { filter: none; transform: scale(1.08); }
+    .game-card:hover .game-name { color: var(--orange); }
+
+    .game-card.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .game-card.disabled:hover {
+      transform: none;
+      border-color: rgba(255,255,255,0.06);
+      box-shadow: none;
+    }
+    .game-card.disabled:hover::before { opacity: 0; }
+    .game-card.disabled:hover::after  { transform: scaleX(0); }
+    .game-card.disabled:hover .game-img { filter: grayscale(1); transform: none; }
+    .game-card.disabled:hover .game-name { color: #fff; }
+
+    .game-img-wrap {
+      width: 90px; height: 90px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+    .game-img {
+      max-height: 80px;
+      max-width: 90px;
+      object-fit: contain;
+      transition: filter 0.35s, transform 0.35s;
+    }
+    .game-card.disabled .game-img { filter: grayscale(1); }
+
+    .game-name {
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+      transition: color 0.25s;
+      margin-bottom: 0.5rem;
+    }
+    .coming-badge {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #6b7280;
+      border: 1px solid rgba(107,114,128,0.3);
+      padding: 0.15rem 0.6rem;
+      border-radius: 20px;
+    }
+    .active-badge {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--orange);
+      border: 1px solid rgba(255,122,0,0.4);
+      padding: 0.15rem 0.6rem;
+      border-radius: 20px;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      border-top: 1px solid rgba(255,122,0,0.1);
+      border-bottom: 1px solid rgba(255,122,0,0.1);
+      padding: 2rem 1rem;
+      background: linear-gradient(90deg, transparent, rgba(255,122,0,0.03), transparent);
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      line-height: 1;
+      color: var(--orange);
+    }
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-top: 0.25rem;
+    }
+
+    /* ── KEYFRAMES ── */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Card stagger on scroll */
+    .stagger { opacity: 0; transform: translateY(24px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .stagger.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="text-white bg-[#0f0f0f]">
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="p-4 fixed top-0 left-0 w-full z-50">
+  <div class="container mx-auto flex justify-between items-center">
+    <a href="index.html" class="flex items-center z-50 group">
+      <img src="assets/mandarina-G.png" alt="Mandarinas Gaming Logo"
+           class="h-12 sm:h-16 md:h-20 w-auto transition-all duration-300 group-hover:rotate-[5deg] group-hover:scale-105">
+    </a>
+    <button id="menu-toggle" aria-label="Menú"
+            class="md:hidden text-[#ff7a00] text-2xl sm:text-3xl focus:outline-none z-50 hover:text-white transition">
+      <i class="fas fa-bars" id="menu-icon"></i>
+    </button>
+    <div id="nav-menu" class="hidden md:flex items-center space-x-2">
+      <div class="flex flex-col md:flex-row items-center md:space-x-4 lg:space-x-6">
+        <a href="index.html#inicio" class="nav-link px-3 py-2 text-sm sm:text-base">Inicio</a>
+        <a href="Nosotros.html"     class="nav-link px-3 py-2 text-sm sm:text-base">Nosotros</a>
+        <a href="Contact.html"      class="nav-link px-3 py-2 text-sm sm:text-base">Contacto</a>
+      </div>
+      <div class="flex items-center space-x-3 md:space-x-4 lg:space-x-5 ml-2 md:ml-4 border-l border-[#ff7a00]/30 pl-3 md:pl-4">
+        <a href="https://www.instagram.com/mandarinas_gaming/" target="_blank" aria-label="Instagram" class="social-icon text-xl"><i class="fab fa-instagram"></i></a>
+        <a href="https://discord.gg/" target="_blank" aria-label="Discord" class="social-icon text-xl"><i class="fab fa-discord"></i></a>
+        <a href="https://x.com/mandarinsgaming" target="_blank" aria-label="Twitter" class="social-icon text-xl"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+  <div id="mobile-menu" class="md:hidden fixed inset-0 z-40 pt-20 px-6 transform -translate-y-full transition-transform duration-300 ease-in-out">
+    <div class="flex flex-col items-center space-y-6">
+      <a href="index.html#inicio" class="mobile-link text-xl py-3 w-full text-center">Inicio</a>
+      <a href="Nosotros.html"     class="mobile-link text-xl py-3 w-full text-center">Nosotros</a>
+      <a href="Contact.html"      class="mobile-link text-xl py-3 w-full text-center">Contacto</a>
+      <div class="w-full border-t border-[#ff7a00]/20 pt-6 mt-4">
+        <div class="flex justify-center space-x-6">
+          <a href="https://www.instagram.com/mandarinas_gaming/" target="_blank" aria-label="Instagram" class="social-icon text-3xl"><i class="fab fa-instagram"></i></a>
+          <a href="https://discord.gg/" target="_blank" aria-label="Discord" class="social-icon text-3xl"><i class="fab fa-discord"></i></a>
+          <a href="https://x.com/" target="_blank" aria-label="Twitter" class="social-icon text-3xl"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook" class="social-icon text-3xl"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="inicio" class="hero-section">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-slash"></div>
+
+  <div class="hero-content">
+    <span class="hero-eyebrow">#CitrikPower · Esports &amp; Gaming</span>
+    <h1 class="hero-title">
+      Mandarinas<span>Gaming</span>
+    </h1>
+    <p class="hero-sub">
+      Jugamos con <em>sabor</em>, ganamos con <em>estilo</em>.<br>
+      Comunidad competitiva de esports desde 2020.
+    </p>
+    <div class="hero-cta">
+      <a href="#juegos" class="btn-primary">Ver nuestros juegos</a>
+      <a href="Nosotros.html" class="btn-ghost">Conoce el equipo</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <i class="fas fa-chevron-down arrow text-[#ff7a00]"></i>
+  </div>
+</section>
+
+<!-- ═══════════════ STATS BAR ═══════════════ -->
+<div class="stats-bar">
+  <div class="container mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+    <div class="stat-item stagger">
+      <div class="stat-num">2020</div>
+      <div class="stat-label">Año de fundación</div>
+    </div>
+    <div class="stat-item stagger" style="transition-delay:0.1s">
+      <div class="stat-num">7+</div>
+      <div class="stat-label">Jugadores</div>
+    </div>
+    <div class="stat-item stagger" style="transition-delay:0.2s">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Títulos</div>
+    </div>
+    <div class="stat-item stagger" style="transition-delay:0.3s">
+      <div class="stat-num">LAS</div>
+      <div class="stat-label">Región</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ VIDEO ═══════════════ -->
+<section class="video-section">
+  <div class="container mx-auto max-w-5xl">
+    <div class="text-center mb-10 stagger">
+      <span class="section-label">Contenido</span>
+      <h2 class="section-heading">Último Video</h2>
+    </div>
+    <div class="video-wrapper stagger" style="transition-delay:0.15s">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="video-frame aspect-video">
+        <iframe
+          src="https://www.youtube.com/embed/KeeADeyWKY4?si=D_cvdry0BQB79t7A"
+          class="w-full h-full"
+          title="Video de Mandarinas Gaming"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ JUEGOS ═══════════════ -->
+<section id="juegos" class="games-section">
+  <div class="container mx-auto">
+    <div class="text-center mb-12 stagger">
+      <span class="section-label">Competencia</span>
+      <h2 class="section-heading">Juegos en los que participamos</h2>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5">
+
+      <!-- League of Legends (activo) -->
+      <a href="MDGLol.html" class="game-card stagger" style="transition-delay:0.05s">
+        <div class="game-img-wrap">
+          <img src="assets/lollogo2.png" alt="League of Legends" class="game-img" loading="lazy">
+        </div>
+        <div class="game-name">League of Legends</div>
+        <span class="active-badge">Activo</span>
+      </a>
+
+      <!-- VALORANT -->
+      <a href="MDGValorant.html" class="game-card stagger" style="transition-delay:0.1s">
+        <div class="game-img-wrap">
+          <img src="assets/valologo2.png" alt="VALORANT" class="game-img" loading="lazy">
+        </div>
+        <div class="game-name">Valorant</div>
+        <span class="active-badge">Activo</span>
+      </a>
+
+      <!-- Counter Strike -->
+      <a href="MDGCs.html" class="game-card stagger" style="transition-delay:0.15s">
+        <div class="game-img-wrap">
+          <img src="assets/cslogo2.png" alt="Counter Strike" class="game-img" loading="lazy">
+        </div>
+        <div class="game-name">Counter Strike</div>
+        <span class="active-badge">Activo</span>
+      </a>
+
+      <!-- Dota 2 -->
+      <a href="MDGDota.html" class="game-card stagger" style="transition-delay:0.2s">
+        <div class="game-img-wrap">
+          <img src="assets/dotalogo2.png" alt="Dota 2" class="game-img" loading="lazy">
+        </div>
+        <div class="game-name">Dota 2</div>
+        <span class="active-badge">Activo</span>
+      </a>
+
+      <!-- Teamfight Tactics -->
+      <a href="MDGTft.html" class="game-card stagger" style="transition-delay:0.25s">
+        <div class="game-img-wrap">
+          <img src="assets/tftlogo.png" alt="Teamfight Tactics" class="game-img" loading="lazy">
+        </div>
+        <div class="game-name">TFT</div>
+        <span class="active-badge">Activo</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="bg-[#17161a] py-8 text-center text-gray-400 border-t border-[#ff7a00]/10">
+  <p class="text-sm">© 2025 Mandarinas Gaming. Todos los derechos reservados.</p>
+  <div class="mt-2 text-xs text-gray-500">
+    <a href="#" class="hover:text-[#ff7a00] mx-1">Política de Privacidad</a> |
+    <a href="#" class="hover:text-[#ff7a00] mx-1">Términos de Servicio</a>
+  </div>
+</footer>
+
+<!-- Botón volver arriba -->
+<button id="backToTop" aria-label="Volver arriba"
+        class="fixed bottom-8 right-8 bg-[#ff7a00] text-white w-12 h-12 rounded-full flex items-center justify-center opacity-0 invisible transition-all duration-300 z-[999] shadow-lg hover:bg-[#e66c00] hover:scale-105">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="script.js"></script>
+<script>
+  // Scroll stagger
+  const staggerEls = document.querySelectorAll('.stagger');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  staggerEls.forEach(el => observer.observe(el));
+
+  // Smooth scroll for hero CTA
+  document.querySelector('a[href="#juegos"]').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('juegos').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>

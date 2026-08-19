@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter Strike – Mandarinas Gaming</title>
+  <link rel="icon" type="image/png" href="assets/icono.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-[#0f0f0f] text-white min-h-screen">
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<nav class="p-4 fixed top-0 left-0 w-full z-50">
+  <div class="container mx-auto flex justify-between items-center">
+    <a href="index.html" class="flex items-center z-50 group">
+      <img src="assets/mandarina-G.png" alt="Mandarinas Gaming Logo"
+           class="h-12 sm:h-16 md:h-20 w-auto transition-all duration-300 group-hover:rotate-[5deg] group-hover:scale-105">
+    </a>
+
+    <button id="menu-toggle" aria-label="Menú"
+            class="md:hidden text-[#ff7a00] text-2xl sm:text-3xl focus:outline-none z-50 hover:text-white transition">
+      <i class="fas fa-bars" id="menu-icon"></i>
+    </button>
+
+    <div id="nav-menu" class="hidden md:flex items-center space-x-2">
+      <div class="flex flex-col md:flex-row items-center md:space-x-4 lg:space-x-6">
+        <a href="index.html#inicio" class="nav-link px-3 py-2 text-sm sm:text-base">Inicio</a>
+        <a href="Nosotros.html"     class="nav-link px-3 py-2 text-sm sm:text-base">Nosotros</a>
+        <a href="Contact.html"      class="nav-link px-3 py-2 text-sm sm:text-base">Contacto</a>
+      </div>
+      <div class="flex items-center space-x-3 md:space-x-4 lg:space-x-5 ml-2 md:ml-4 border-l border-[#ff7a00]/30 pl-3 md:pl-4">
+        <a href="https://www.instagram.com/mandarinas_gaming/" target="_blank" aria-label="Instagram" class="social-icon text-xl"><i class="fab fa-instagram"></i></a>
+        <a href="https://discord.gg/" target="_blank" aria-label="Discord" class="social-icon text-xl"><i class="fab fa-discord"></i></a>
+        <a href="https://x.com/mandarinsgaming" target="_blank" aria-label="Twitter" class="social-icon text-xl"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menú móvil -->
+  <div id="mobile-menu" class="md:hidden fixed inset-0 z-40 pt-20 px-6 transform -translate-y-full transition-transform duration-300 ease-in-out">
+    <div class="flex flex-col items-center space-y-6">
+      <a href="index.html#inicio" class="mobile-link text-xl py-3 w-full text-center">Inicio</a>
+      <a href="Nosotros.html"     class="mobile-link text-xl py-3 w-full text-center">Nosotros</a>
+      <a href="Contact.html"      class="mobile-link text-xl py-3 w-full text-center">Contacto</a>
+      <div class="w-full border-t border-[#ff7a00]/20 pt-6 mt-4">
+        <div class="flex justify-center space-x-6">
+          <a href="https://www.instagram.com/mandarinas_gaming/" target="_blank" aria-label="Instagram" class="social-icon text-3xl"><i class="fab fa-instagram"></i></a>
+          <a href="https://discord.gg/" target="_blank" aria-label="Discord" class="social-icon text-3xl"><i class="fab fa-discord"></i></a>
+          <a href="https://x.com/" target="_blank" aria-label="Twitter" class="social-icon text-3xl"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook" class="social-icon text-3xl"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ CONTENIDO PRINCIPAL ═══════════════════════════ -->
+<main class="pt-32 pb-16">
+  <div class="container mx-auto px-4">
+
+    <!-- Header -->
+    <header class="text-center mb-16 animate-on-scroll">
+      <div class="flex justify-center mb-6">
+        <img src="assets/cslogo2.png" alt="Counter Strike 2"
+             class="h-20 w-auto object-contain drop-shadow-lg">
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-[#ff7a00] to-[#ffaa00] bg-clip-text text-transparent mb-3">
+        Roster Counter Strike 2
+      </h1>
+      <p class="text-gray-400 text-lg italic">"Dream Team CS2" · Mandarinas Gaming</p>
+    </header>
+
+    <!-- ─── TITULARES ─── -->
+    <section class="mb-20 animate-on-scroll">
+      <h2 class="section-title text-2xl sm:text-3xl font-bold text-center text-[#ff7a00] mb-12">Titulares</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+
+        <!-- AWPer – Bulletstorm -->
+        <div class="card-animate p-6 text-center" onclick="openModal('bulletstormModal')">
+          <div class="flex items-center justify-center space-x-3 mb-4">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff7a00]">
+              <img src="assets/iconotop.webp" alt="Bulletstorm" class="w-full h-full object-cover">
+            </div>
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#ff7a00] to-[#ffaa00] flex items-center justify-center text-white">
+              <i class="fas fa-bullseye text-lg"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white">Bulletstorm</h3>
+          <p class="text-[#ff7a00] text-xs font-semibold uppercase tracking-widest mt-1 mb-3">AWPer</p>
+          <div class="flex justify-center flex-wrap gap-2 mb-4">
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Sniper</span>
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Angles God</span>
+          </div>
+          <div class="text-gray-400 text-xs space-y-1">
+            <p><i class="fas fa-trophy mr-1 text-[#ff7a00]"></i>5+ AWP Kills/Round</p>
+            <p><i class="fas fa-gamepad mr-1 text-[#ff7a00]"></i>1.40 Rating 2.0</p>
+          </div>
+          <p class="mt-4 text-[#ff7a00]/60 text-xs">Ver perfil →</p>
+        </div>
+
+        <!-- Entry – FragMaster -->
+        <div class="card-animate p-6 text-center" onclick="openModal('fragmasterModal')">
+          <div class="flex items-center justify-center space-x-3 mb-4">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff7a00]">
+              <img src="assets/iconojg.webp" alt="FragMaster" class="w-full h-full object-cover">
+            </div>
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#ff7a00] to-[#ffaa00] flex items-center justify-center text-white">
+              <i class="fas fa-fighter-jet text-lg"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white">FragMaster</h3>
+          <p class="text-[#ff7a00] text-xs font-semibold uppercase tracking-widest mt-1 mb-3">Entry Fragger</p>
+          <div class="flex justify-center flex-wrap gap-2 mb-4">
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Rifler</span>
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Aim Star</span>
+          </div>
+          <div class="text-gray-400 text-xs space-y-1">
+            <p><i class="fas fa-trophy mr-1 text-[#ff7a00]"></i>65% Headshot Rate</p>
+            <p><i class="fas fa-gamepad mr-1 text-[#ff7a00]"></i>92.5 ADR</p>
+          </div>
+          <p class="mt-4 text-[#ff7a00]/60 text-xs">Ver perfil →</p>
+        </div>
+
+        <!-- Lurker – LurkerX -->
+        <div class="card-animate p-6 text-center" onclick="openModal('lurkerxModal')">
+          <div class="flex items-center justify-center space-x-3 mb-4">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff7a00]">
+              <img src="assets/iconomid.webp" alt="LurkerX" class="w-full h-full object-cover">
+            </div>
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#ff7a00] to-[#ffaa00] flex items-center justify-center text-white">
+              <i class="fas fa-user-secret text-lg"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white">LurkerX</h3>
+          <p class="text-[#ff7a00] text-xs font-semibold uppercase tracking-widest mt-1 mb-3">Lurker</p>
+          <div class="flex justify-center flex-wrap gap-2 mb-4">
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Stealth</span>
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Flank King</span>
+          </div>
+          <div class="text-gray-400 text-xs space-y-1">
+            <p><i class="fas fa-trophy mr-1 text-[#ff7a00]"></i>25+ Clutch Wins</p>
+            <p><i class="fas fa-gamepad mr-1 text-[#ff7a00]"></i>1.18 Rating 2.0</p>
+          </div>
+          <p class="mt-4 text-[#ff7a00]/60 text-xs">Ver perfil →</p>
+        </div>
+
+        <!-- IGL – Tactician -->
+        <div class="card-animate p-6 text-center" onclick="openModal('tacticianModal')">
+          <div class="flex items-center justify-center space-x-3 mb-4">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff7a00]">
+              <img src="assets/iconoadc.webp" alt="Tactician" class="w-full h-full object-cover">
+            </div>
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#ff7a00] to-[#ffaa00] flex items-center justify-center text-white">
+              <i class="fas fa-chess text-lg"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white">Tactician</h3>
+          <p class="text-[#ff7a00] text-xs font-semibold uppercase tracking-widest mt-1 mb-3">In-Game Leader</p>
+          <div class="flex justify-center flex-wrap gap-2 mb-4">
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Strategist</span>
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Tactics God</span>
+          </div>
+          <div class="text-gray-400 text-xs space-y-1">
+            <p><i class="fas fa-trophy mr-1 text-[#ff7a00]"></i>6 años de exp</p>
+            <p><i class="fas fa-gamepad mr-1 text-[#ff7a00]"></i>88% Strat Success</p>
+          </div>
+          <p class="mt-4 text-[#ff7a00]/60 text-xs">Ver perfil →</p>
+        </div>
+
+        <!-- Support – SmokeKing -->
+        <div class="card-animate p-6 text-center" onclick="openModal('smokekingModal')">
+          <div class="flex items-center justify-center space-x-3 mb-4">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff7a00]">
+              <img src="assets/iconosupp2.webp" alt="SmokeKing" class="w-full h-full object-cover">
+            </div>
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#ff7a00] to-[#ffaa00] flex items-center justify-center text-white">
+              <i class="fas fa-shield-alt text-lg"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white">SmokeKing</h3>
+          <p class="text-[#ff7a00] text-xs font-semibold uppercase tracking-widest mt-1 mb-3">Support</p>
+          <div class="flex justify-center flex-wrap gap-2 mb-4">
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Utility God</span>
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Flash Master</span>
+          </div>
+          <div class="text-gray-400 text-xs space-y-1">
+            <p><i class="fas fa-trophy mr-1 text-[#ff7a00]"></i>85+ Utility Assists</p>
+            <p><i class="fas fa-gamepad mr-1 text-[#ff7a00]"></i>1.05 Rating 2.0</p>
+          </div>
+          <p class="mt-4 text-[#ff7a00]/60 text-xs">Ver perfil →</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── SUPLENTES ─── -->
+    <section class="mb-16 animate-on-scroll">
+      <h2 class="section-title text-2xl sm:text-3xl font-bold text-center text-[#ff7a00] mb-12">Suplentes</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-1 gap-6 max-w-sm mx-auto">
+
+        <!-- SUPLENTE PISTOLERO – DeagleGod -->
+        <div class="card-animate p-6 text-center" onclick="openModal('deaglegodModal')">
+          <div class="flex items-center justify-center space-x-3 mb-4">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff7a00]/60">
+              <img src="assets/iconosupp.webp" alt="DeagleGod" class="w-full h-full object-cover">
+            </div>
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#ff7a00]/60 to-[#ffaa00]/60 flex items-center justify-center text-white opacity-85">
+              <i class="fas fa-crosshairs text-lg"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white">DeagleGod</h3>
+          <p class="text-[#ff7a00]/70 text-xs font-semibold uppercase tracking-widest mt-1 mb-3">Suplente / Pistolero</p>
+          <div class="flex justify-center flex-wrap gap-2 mb-4">
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Sheriff/Deagle</span>
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Eco King</span>
+          </div>
+          <div class="text-gray-400 text-xs space-y-1">
+            <p><i class="fas fa-trophy mr-1 text-[#ff7a00]"></i>70% Pistol Headshots</p>
+            <p><i class="fas fa-gamepad mr-1 text-[#ff7a00]"></i>1.22 Rating 2.0</p>
+          </div>
+          <p class="mt-4 text-[#ff7a00]/60 text-xs">Ver perfil →</p>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- /container -->
+</main>
+
+<!-- ═══════════════════════════ MODALES ═══════════════════════════ -->
+
+<!-- Bulletstorm -->
+<div id="bulletstormModal" class="modal-overlay fixed inset-0 bg-black/85 flex items-center justify-center hidden z-50 p-4">
+  <div class="modal-content-animate bg-[#17161a] rounded-2xl shadow-2xl w-full max-w-sm p-6 relative text-center border border-gray-800">
+    <button onclick="closeModal('bulletstormModal')" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl transition">✖</button>
+    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-[#ff7a00] mb-4">
+      <img src="assets/iconotop.webp" alt="Bulletstorm" class="w-full h-full object-cover">
+    </div>
+    <h2 class="text-2xl font-bold text-white">Bulletstorm</h2>
+    <p class="text-gray-400 text-sm mb-4">Ivan "Bulletstorm" Kozlov</p>
+    <div class="text-left text-gray-300 space-y-2 text-sm border-b border-gray-800 pb-4 mb-4">
+      <p><i class="fas fa-bullseye text-[#ff7a00] mr-2 w-4"></i>Rol: <span class="text-white">AWPer Principal</span></p>
+      <p><i class="fas fa-trophy text-[#ff7a00] mr-2 w-4"></i>Estadística Clave: <span class="text-white">AWP Kills 65%</span></p>
+      <p><i class="fas fa-star text-[#ff7a00] mr-2 w-4"></i>Armas: <span class="text-white">AWP, Desert Eagle</span></p>
+      <p><i class="fas fa-flag text-[#ff7a00] mr-2 w-4"></i>País: <span class="text-white">Uruguay</span></p>
+    </div>
+    <div class="mt-4 space-y-3 text-left">
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Precisión de AWP</span>
+          <span>97%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 97%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Toma de Ángulos (Reflejos)</span>
+          <span>95%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 95%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Impacto de Apertura (Opening)</span>
+          <span>91%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 91%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FragMaster -->
+<div id="fragmasterModal" class="modal-overlay fixed inset-0 bg-black/85 flex items-center justify-center hidden z-50 p-4">
+  <div class="modal-content-animate bg-[#17161a] rounded-2xl shadow-2xl w-full max-w-sm p-6 relative text-center border border-gray-800">
+    <button onclick="closeModal('fragmasterModal')" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl transition">✖</button>
+    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-[#ff7a00] mb-4">
+      <img src="assets/iconojg.webp" alt="FragMaster" class="w-full h-full object-cover">
+    </div>
+    <h2 class="text-2xl font-bold text-white">FragMaster</h2>
+    <p class="text-gray-400 text-sm mb-4">Lucas "FragMaster" Silva</p>
+    <div class="text-left text-gray-300 space-y-2 text-sm border-b border-gray-800 pb-4 mb-4">
+      <p><i class="fas fa-fighter-jet text-[#ff7a00] mr-2 w-4"></i>Rol: <span class="text-white">Entry Fragger</span></p>
+      <p><i class="fas fa-trophy text-[#ff7a00] mr-2 w-4"></i>Headshot Rate: <span class="text-white">65% en Rifles</span></p>
+      <p><i class="fas fa-star text-[#ff7a00] mr-2 w-4"></i>Armas: <span class="text-white">AK-47, M4A4, Galil</span></p>
+      <p><i class="fas fa-flag text-[#ff7a00] mr-2 w-4"></i>País: <span class="text-white">Brasil</span></p>
+    </div>
+    <div class="mt-4 space-y-3 text-left">
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Headshot Accuracy</span>
+          <span>95%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 95%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Entrada a Sitios</span>
+          <span>92%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 92%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Agresividad</span>
+          <span>96%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 96%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LurkerX -->
+<div id="lurkerxModal" class="modal-overlay fixed inset-0 bg-black/85 flex items-center justify-center hidden z-50 p-4">
+  <div class="modal-content-animate bg-[#17161a] rounded-2xl shadow-2xl w-full max-w-sm p-6 relative text-center border border-gray-800">
+    <button onclick="closeModal('lurkerxModal')" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl transition">✖</button>
+    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-[#ff7a00] mb-4">
+      <img src="assets/iconomid.webp" alt="LurkerX" class="w-full h-full object-cover">
+    </div>
+    <h2 class="text-2xl font-bold text-white">LurkerX</h2>
+    <p class="text-gray-400 text-sm mb-4">Diego "LurkerX" Paz</p>
+    <div class="text-left text-gray-300 space-y-2 text-sm border-b border-gray-800 pb-4 mb-4">
+      <p><i class="fas fa-user-secret text-[#ff7a00] mr-2 w-4"></i>Rol: <span class="text-white">Lurker / Clutch Master</span></p>
+      <p><i class="fas fa-trophy text-[#ff7a00] mr-2 w-4"></i>Rating 2.0: <span class="text-white">1.18 en torneos</span></p>
+      <p><i class="fas fa-star text-[#ff7a00] mr-2 w-4"></i>Armas: <span class="text-white">AK-47, M4A1-S, MAC-10</span></p>
+      <p><i class="fas fa-flag text-[#ff7a00] mr-2 w-4"></i>País: <span class="text-white">Perú</span></p>
+    </div>
+    <div class="mt-4 space-y-3 text-left">
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Clutches (1vX)</span>
+          <span>96%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 96%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Sigilo e Información</span>
+          <span>91%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 91%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Posicionamiento</span>
+          <span>94%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 94%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tactician -->
+<div id="tacticianModal" class="modal-overlay fixed inset-0 bg-black/85 flex items-center justify-center hidden z-50 p-4">
+  <div class="modal-content-animate bg-[#17161a] rounded-2xl shadow-2xl w-full max-w-sm p-6 relative text-center border border-gray-800">
+    <button onclick="closeModal('tacticianModal')" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl transition">✖</button>
+    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-[#ff7a00] mb-4">
+      <img src="assets/iconoadc.webp" alt="Tactician" class="w-full h-full object-cover">
+    </div>
+    <h2 class="text-2xl font-bold text-white">Tactician</h2>
+    <p class="text-gray-400 text-sm mb-4">Juan "Tactician" Ramos</p>
+    <div class="text-left text-gray-300 space-y-2 text-sm border-b border-gray-800 pb-4 mb-4">
+      <p><i class="fas fa-chess text-[#ff7a00] mr-2 w-4"></i>Rol: <span class="text-white">In-Game Leader (IGL)</span></p>
+      <p><i class="fas fa-trophy text-[#ff7a00] mr-2 w-4"></i>Táctica: <span class="text-white">88% de efectividad en llamadas</span></p>
+      <p><i class="fas fa-star text-[#ff7a00] mr-2 w-4"></i>Armas: <span class="text-white">M4A1-S, AK-47, Glock</span></p>
+      <p><i class="fas fa-flag text-[#ff7a00] mr-2 w-4"></i>País: <span class="text-white">Paraguay</span></p>
+    </div>
+    <div class="mt-4 space-y-3 text-left">
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Lectura de Juego</span>
+          <span>95%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 95%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Adaptación Económica</span>
+          <span>89%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 89%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Eficacia en Rondas Eco</span>
+          <span>85%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 85%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SmokeKing -->
+<div id="smokekingModal" class="modal-overlay fixed inset-0 bg-black/85 flex items-center justify-center hidden z-50 p-4">
+  <div class="modal-content-animate bg-[#17161a] rounded-2xl shadow-2xl w-full max-w-sm p-6 relative text-center border border-gray-800">
+    <button onclick="closeModal('smokekingModal')" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl transition">✖</button>
+    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-[#ff7a00] mb-4">
+      <img src="assets/iconosupp2.webp" alt="SmokeKing" class="w-full h-full object-cover">
+    </div>
+    <h2 class="text-2xl font-bold text-white">SmokeKing</h2>
+    <p class="text-gray-400 text-sm mb-4">Andres "SmokeKing" Torres</p>
+    <div class="text-left text-gray-300 space-y-2 text-sm border-b border-gray-800 pb-4 mb-4">
+      <p><i class="fas fa-shield-alt text-[#ff7a00] mr-2 w-4"></i>Rol: <span class="text-white">Support / Utility Star</span></p>
+      <p><i class="fas fa-trophy text-[#ff7a00] mr-2 w-4"></i>Utility: <span class="text-white">85+ Granadas/Flashes clave</span></p>
+      <p><i class="fas fa-star text-[#ff7a00] mr-2 w-4"></i>Armas: <span class="text-white">M4A4, AK-47, Flash/Smoke</span></p>
+      <p><i class="fas fa-flag text-[#ff7a00] mr-2 w-4"></i>País: <span class="text-white">Chile</span></p>
+    </div>
+    <div class="mt-4 space-y-3 text-left">
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Uso de Granadas (Utility)</span>
+          <span>96%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 96%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Flash Timing (Soporte)</span>
+          <span>91%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 91%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Compostura en Sitio (Anchor)</span>
+          <span>88%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 88%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DeagleGod -->
+<div id="deaglegodModal" class="modal-overlay fixed inset-0 bg-black/85 flex items-center justify-center hidden z-50 p-4">
+  <div class="modal-content-animate bg-[#17161a] rounded-2xl shadow-2xl w-full max-w-sm p-6 relative text-center border border-gray-800">
+    <button onclick="closeModal('deaglegodModal')" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl transition">✖</button>
+    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-[#ff7a00]/60 mb-4">
+      <img src="assets/iconosupp.webp" alt="DeagleGod" class="w-full h-full object-cover">
+    </div>
+    <h2 class="text-2xl font-bold text-white">DeagleGod</h2>
+    <p class="text-gray-400 text-sm mb-4">Mariano "DeagleGod" Alvarez</p>
+    <span class="text-xs bg-gray-700 px-2 py-0.5 rounded-full text-gray-300 mb-4 inline-block">Suplente</span>
+    <div class="text-left text-gray-300 space-y-2 text-sm border-b border-gray-800 pb-4 mb-4 mt-2">
+      <p><i class="fas fa-crosshairs text-[#ff7a00] mr-2 w-4"></i>Rol: <span class="text-white">Pistolero / Rifler (Suplente)</span></p>
+      <p><i class="fas fa-trophy text-[#ff7a00] mr-2 w-4"></i>Pistol: <span class="text-white">70% Headshot en Rondas Eco</span></p>
+      <p><i class="fas fa-star text-[#ff7a00] mr-2 w-4"></i>Armas: <span class="text-white">Desert Eagle, Sheriff</span></p>
+      <p><i class="fas fa-flag text-[#ff7a00] mr-2 w-4"></i>País: <span class="text-white">Perú</span></p>
+    </div>
+    <div class="mt-4 space-y-3 text-left">
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Headshot con Deagle</span>
+          <span>94%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 94%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Aim General</span>
+          <span>86%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 86%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Velocidad de Reacción</span>
+          <span>90%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 90%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+<footer class="bg-[#17161a] py-8 text-center text-gray-400 border-t border-[#ff7a00]/10">
+  <p class="text-sm">© 2025 Mandarinas Gaming. Todos los derechos reservados.</p>
+  <div class="mt-2 text-xs text-gray-500">
+    <a href="#" class="hover:text-[#ff7a00] mx-1">Política de Privacidad</a> |
+    <a href="#" class="hover:text-[#ff7a00] mx-1">Términos de Servicio</a>
+  </div>
+</footer>
+
+<!-- Botón volver arriba -->
+<button id="backToTop" aria-label="Volver arriba"
+        class="fixed bottom-8 right-8 bg-[#ff7a00] text-white w-12 h-12 rounded-full flex items-center justify-center opacity-0 invisible transition-all duration-300 z-[999] shadow-lg hover:bg-[#e66c00] hover:scale-105">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+  // Modales
+  function openModal(id) {
+    document.getElementById(id).classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  // Cerrar modal al hacer click en el overlay
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) closeModal(this.id);
+    });
+  });
+  // Cerrar modal con Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay:not(.hidden)').forEach(m => closeModal(m.id));
+    }
+  });
+</script>
+
+<!-- Script compartido del sitio -->
+<script src="script.js"></script>
+</body>
+</html>

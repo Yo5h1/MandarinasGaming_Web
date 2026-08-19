@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dota 2 – Mandarinas Gaming</title>
+  <link rel="icon" type="image/png" href="assets/icono.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-[#0f0f0f] text-white min-h-screen">
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<nav class="p-4 fixed top-0 left-0 w-full z-50">
+  <div class="container mx-auto flex justify-between items-center">
+    <a href="index.html" class="flex items-center z-50 group">
+      <img src="assets/mandarina-G.png" alt="Mandarinas Gaming Logo"
+           class="h-12 sm:h-16 md:h-20 w-auto transition-all duration-300 group-hover:rotate-[5deg] group-hover:scale-105">
+    </a>
+
+    <button id="menu-toggle" aria-label="Menú"
+            class="md:hidden text-[#ff7a00] text-2xl sm:text-3xl focus:outline-none z-50 hover:text-white transition">
+      <i class="fas fa-bars" id="menu-icon"></i>
+    </button>
+
+    <div id="nav-menu" class="hidden md:flex items-center space-x-2">
+      <div class="flex flex-col md:flex-row items-center md:space-x-4 lg:space-x-6">
+        <a href="index.html#inicio" class="nav-link px-3 py-2 text-sm sm:text-base">Inicio</a>
+        <a href="Nosotros.html"     class="nav-link px-3 py-2 text-sm sm:text-base">Nosotros</a>
+        <a href="Contact.html"      class="nav-link px-3 py-2 text-sm sm:text-base">Contacto</a>
+      </div>
+      <div class="flex items-center space-x-3 md:space-x-4 lg:space-x-5 ml-2 md:ml-4 border-l border-[#ff7a00]/30 pl-3 md:pl-4">
+        <a href="https://www.instagram.com/mandarinas_gaming/" target="_blank" aria-label="Instagram" class="social-icon text-xl"><i class="fab fa-instagram"></i></a>
+        <a href="https://discord.gg/" target="_blank" aria-label="Discord" class="social-icon text-xl"><i class="fab fa-discord"></i></a>
+        <a href="https://x.com/mandarinsgaming" target="_blank" aria-label="Twitter" class="social-icon text-xl"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menú móvil -->
+  <div id="mobile-menu" class="md:hidden fixed inset-0 z-40 pt-20 px-6 transform -translate-y-full transition-transform duration-300 ease-in-out">
+    <div class="flex flex-col items-center space-y-6">
+      <a href="index.html#inicio" class="mobile-link text-xl py-3 w-full text-center">Inicio</a>
+      <a href="Nosotros.html"     class="mobile-link text-xl py-3 w-full text-center">Nosotros</a>
+      <a href="Contact.html"      class="mobile-link text-xl py-3 w-full text-center">Contacto</a>
+      <div class="w-full border-t border-[#ff7a00]/20 pt-6 mt-4">
+        <div class="flex justify-center space-x-6">
+          <a href="https://www.instagram.com/mandarinas_gaming/" target="_blank" aria-label="Instagram" class="social-icon text-3xl"><i class="fab fa-instagram"></i></a>
+          <a href="https://discord.gg/" target="_blank" aria-label="Discord" class="social-icon text-3xl"><i class="fab fa-discord"></i></a>
+          <a href="https://x.com/" target="_blank" aria-label="Twitter" class="social-icon text-3xl"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook" class="social-icon text-3xl"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ CONTENIDO PRINCIPAL ═══════════════════════════ -->
+<main class="pt-32 pb-16">
+  <div class="container mx-auto px-4">
+
+    <!-- Header -->
+    <header class="text-center mb-16 animate-on-scroll">
+      <div class="flex justify-center mb-6">
+        <img src="assets/dotalogo2.png" alt="Dota 2"
+             class="h-20 w-auto object-contain drop-shadow-lg">
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-[#ff7a00] to-[#ffaa00] bg-clip-text text-transparent mb-3">
+        Roster Dota 2
+      </h1>
+      <p class="text-gray-400 text-lg italic">"Dota 2 Roster" · Mandarinas Gaming</p>
+    </header>
+
+    <!-- ─── TITULARES ─── -->
+    <section class="mb-20 animate-on-scroll">
+      <h2 class="section-title text-2xl sm:text-3xl font-bold text-center text-[#ff7a00] mb-12">Titulares</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+
+        <!-- Carry – Abyss -->
+        <div class="card-animate p-6 text-center" onclick="openModal('abyssModal')">
+          <div class="flex items-center justify-center space-x-3 mb-4">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff7a00]">
+              <img src="assets/iconotop.webp" alt="Abyss" class="w-full h-full object-cover">
+            </div>
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#ff7a00] to-[#ffaa00] flex items-center justify-center text-white">
+              <i class="fas fa-coins text-lg"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white">Abyss</h3>
+          <p class="text-[#ff7a00] text-xs font-semibold uppercase tracking-widest mt-1 mb-3">Posición 1 · Carry</p>
+          <div class="flex justify-center flex-wrap gap-2 mb-4">
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Hard Carry</span>
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Late Game Star</span>
+          </div>
+          <div class="text-gray-400 text-xs space-y-1">
+            <p><i class="fas fa-trophy mr-1 text-[#ff7a00]"></i>750+ GPM Promedio</p>
+            <p><i class="fas fa-gamepad mr-1 text-[#ff7a00]"></i>9.5k MMR</p>
+          </div>
+          <p class="mt-4 text-[#ff7a00]/60 text-xs">Ver perfil →</p>
+        </div>
+
+        <!-- Mid – RuneKeeper -->
+        <div class="card-animate p-6 text-center" onclick="openModal('runekeeperModal')">
+          <div class="flex items-center justify-center space-x-3 mb-4">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff7a00]">
+              <img src="assets/iconojg.webp" alt="RuneKeeper" class="w-full h-full object-cover">
+            </div>
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#ff7a00] to-[#ffaa00] flex items-center justify-center text-white">
+              <i class="fas fa-bolt text-lg"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white">RuneKeeper</h3>
+          <p class="text-[#ff7a00] text-xs font-semibold uppercase tracking-widest mt-1 mb-3">Posición 2 · Mid Laner</p>
+          <div class="flex justify-center flex-wrap gap-2 mb-4">
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Playmaker</span>
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Tempo Controller</span>
+          </div>
+          <div class="text-gray-400 text-xs space-y-1">
+            <p><i class="fas fa-trophy mr-1 text-[#ff7a00]"></i>Active Roamer</p>
+            <p><i class="fas fa-gamepad mr-1 text-[#ff7a00]"></i>9.8k MMR</p>
+          </div>
+          <p class="mt-4 text-[#ff7a00]/60 text-xs">Ver perfil →</p>
+        </div>
+
+        <!-- Offlane – IronWall -->
+        <div class="card-animate p-6 text-center" onclick="openModal('ironwallModal')">
+          <div class="flex items-center justify-center space-x-3 mb-4">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff7a00]">
+              <img src="assets/iconomid.webp" alt="IronWall" class="w-full h-full object-cover">
+            </div>
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#ff7a00] to-[#ffaa00] flex items-center justify-center text-white">
+              <i class="fas fa-shield-alt text-lg"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white">IronWall</h3>
+          <p class="text-[#ff7a00] text-xs font-semibold uppercase tracking-widest mt-1 mb-3">Posición 3 · Offlaner</p>
+          <div class="flex justify-center flex-wrap gap-2 mb-4">
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Initiator</span>
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Team Tank</span>
+          </div>
+          <div class="text-gray-400 text-xs space-y-1">
+            <p><i class="fas fa-trophy mr-1 text-[#ff7a00]"></i>92% Fight Participate</p>
+            <p><i class="fas fa-gamepad mr-1 text-[#ff7a00]"></i>9.2k MMR</p>
+          </div>
+          <p class="mt-4 text-[#ff7a00]/60 text-xs">Ver perfil →</p>
+        </div>
+
+        <!-- Soft Supp – Spellweaver -->
+        <div class="card-animate p-6 text-center" onclick="openModal('spellweaverModal')">
+          <div class="flex items-center justify-center space-x-3 mb-4">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff7a00]">
+              <img src="assets/iconoadc.webp" alt="Spellweaver" class="w-full h-full object-cover">
+            </div>
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#ff7a00] to-[#ffaa00] flex items-center justify-center text-white">
+              <i class="fas fa-hands-helping text-lg"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white">Spellweaver</h3>
+          <p class="text-[#ff7a00] text-xs font-semibold uppercase tracking-widest mt-1 mb-3">Posición 4 · Soft Support</p>
+          <div class="flex justify-center flex-wrap gap-2 mb-4">
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Ganker</span>
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Roamer Supp</span>
+          </div>
+          <div class="text-gray-400 text-xs space-y-1">
+            <p><i class="fas fa-trophy mr-1 text-[#ff7a00]"></i>18+ Assists/Match</p>
+            <p><i class="fas fa-gamepad mr-1 text-[#ff7a00]"></i>9.3k MMR</p>
+          </div>
+          <p class="mt-4 text-[#ff7a00]/60 text-xs">Ver perfil →</p>
+        </div>
+
+        <!-- Hard Supp – ShadowGaze -->
+        <div class="card-animate p-6 text-center" onclick="openModal('shadowgazeModal')">
+          <div class="flex items-center justify-center space-x-3 mb-4">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff7a00]">
+              <img src="assets/iconosupp2.webp" alt="ShadowGaze" class="w-full h-full object-cover">
+            </div>
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#ff7a00] to-[#ffaa00] flex items-center justify-center text-white">
+              <i class="fas fa-map-marked-alt text-lg"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white">ShadowGaze</h3>
+          <p class="text-[#ff7a00] text-xs font-semibold uppercase tracking-widest mt-1 mb-3">Posición 5 · Hard Support</p>
+          <div class="flex justify-center flex-wrap gap-2 mb-4">
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Vision Control</span>
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Captain</span>
+          </div>
+          <div class="text-gray-400 text-xs space-y-1">
+            <p><i class="fas fa-trophy mr-1 text-[#ff7a00]"></i>In-Game Leader</p>
+            <p><i class="fas fa-gamepad mr-1 text-[#ff7a00]"></i>9.4k MMR</p>
+          </div>
+          <p class="mt-4 text-[#ff7a00]/60 text-xs">Ver perfil →</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── SUPLENTES ─── -->
+    <section class="mb-16 animate-on-scroll">
+      <h2 class="section-title text-2xl sm:text-3xl font-bold text-center text-[#ff7a00] mb-12">Suplentes</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-1 gap-6 max-w-sm mx-auto">
+
+        <!-- SUPLENTE / COACH – RoshanHunter -->
+        <div class="card-animate p-6 text-center" onclick="openModal('roshanhunterModal')">
+          <div class="flex items-center justify-center space-x-3 mb-4">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff7a00]/60">
+              <img src="assets/iconosupp.webp" alt="RoshanHunter" class="w-full h-full object-cover">
+            </div>
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#ff7a00]/60 to-[#ffaa00]/60 flex items-center justify-center text-white opacity-85">
+              <i class="fas fa-users-cog text-lg"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white">RoshanHunter</h3>
+          <p class="text-[#ff7a00]/70 text-xs font-semibold uppercase tracking-widest mt-1 mb-3">Suplente / Analista</p>
+          <div class="flex justify-center flex-wrap gap-2 mb-4">
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Coach Assistant</span>
+            <span class="bg-gray-700/80 px-3 py-1 rounded-full text-xs">Draft Expert</span>
+          </div>
+          <div class="text-gray-400 text-xs space-y-1">
+            <p><i class="fas fa-trophy mr-1 text-[#ff7a00]"></i>90% Draft Accuracy</p>
+            <p><i class="fas fa-gamepad mr-1 text-[#ff7a00]"></i>8.9k MMR</p>
+          </div>
+          <p class="mt-4 text-[#ff7a00]/60 text-xs">Ver perfil →</p>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- /container -->
+</main>
+
+<!-- ═══════════════════════════ MODALES ═══════════════════════════ -->
+
+<!-- Abyss -->
+<div id="abyssModal" class="modal-overlay fixed inset-0 bg-black/85 flex items-center justify-center hidden z-50 p-4">
+  <div class="modal-content-animate bg-[#17161a] rounded-2xl shadow-2xl w-full max-w-sm p-6 relative text-center border border-gray-800">
+    <button onclick="closeModal('abyssModal')" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl transition">✖</button>
+    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-[#ff7a00] mb-4">
+      <img src="assets/iconotop.webp" alt="Abyss" class="w-full h-full object-cover">
+    </div>
+    <h2 class="text-2xl font-bold text-white">Abyss</h2>
+    <p class="text-gray-400 text-sm mb-4">Gabriel "Abyss" Moreno</p>
+    <div class="text-left text-gray-300 space-y-2 text-sm border-b border-gray-800 pb-4 mb-4">
+      <p><i class="fas fa-coins text-[#ff7a00] mr-2 w-4"></i>Rol: <span class="text-white">Carry (Posición 1)</span></p>
+      <p><i class="fas fa-trophy text-[#ff7a00] mr-2 w-4"></i>GPM Promedio: <span class="text-white">750+ en competitivo</span></p>
+      <p><i class="fas fa-star text-[#ff7a00] mr-2 w-4"></i>Héroes: <span class="text-white">Anti-Mage, Morphling, Terrorblade</span></p>
+      <p><i class="fas fa-flag text-[#ff7a00] mr-2 w-4"></i>País: <span class="text-white">Chile</span></p>
+    </div>
+    <div class="mt-4 space-y-3 text-left">
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Last Hits / Farming (GPM)</span>
+          <span>97%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 97%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Supervivencia (Positioning)</span>
+          <span>90%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 90%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Daño en Peleas (Late game damage)</span>
+          <span>94%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 94%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RuneKeeper -->
+<div id="runekeeperModal" class="modal-overlay fixed inset-0 bg-black/85 flex items-center justify-center hidden z-50 p-4">
+  <div class="modal-content-animate bg-[#17161a] rounded-2xl shadow-2xl w-full max-w-sm p-6 relative text-center border border-gray-800">
+    <button onclick="closeModal('runekeeperModal')" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl transition">✖</button>
+    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-[#ff7a00] mb-4">
+      <img src="assets/iconojg.webp" alt="RuneKeeper" class="w-full h-full object-cover">
+    </div>
+    <h2 class="text-2xl font-bold text-white">RuneKeeper</h2>
+    <p class="text-gray-400 text-sm mb-4">Carlos "RuneKeeper" Ortiz</p>
+    <div class="text-left text-gray-300 space-y-2 text-sm border-b border-gray-800 pb-4 mb-4">
+      <p><i class="fas fa-bolt text-[#ff7a00] mr-2 w-4"></i>Rol: <span class="text-white">Mid Laner (Posición 2)</span></p>
+      <p><i class="fas fa-trophy text-[#ff7a00] mr-2 w-4"></i>MMR: <span class="text-white">9.8k en Latam</span></p>
+      <p><i class="fas fa-star text-[#ff7a00] mr-2 w-4"></i>Héroes: <span class="text-white">Storm Spirit, Puck, Invoker</span></p>
+      <p><i class="fas fa-flag text-[#ff7a00] mr-2 w-4"></i>País: <span class="text-white">Perú</span></p>
+    </div>
+    <div class="mt-4 space-y-3 text-left">
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Presión de Línea (Solo kills)</span>
+          <span>95%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 95%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Tempo / Rotaciones</span>
+          <span>91%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 91%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Mecánicas e Invocar Hechizos</span>
+          <span>96%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 96%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IronWall -->
+<div id="ironwallModal" class="modal-overlay fixed inset-0 bg-black/85 flex items-center justify-center hidden z-50 p-4">
+  <div class="modal-content-animate bg-[#17161a] rounded-2xl shadow-2xl w-full max-w-sm p-6 relative text-center border border-gray-800">
+    <button onclick="closeModal('ironwallModal')" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl transition">✖</button>
+    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-[#ff7a00] mb-4">
+      <img src="assets/iconomid.webp" alt="IronWall" class="w-full h-full object-cover">
+    </div>
+    <h2 class="text-2xl font-bold text-white">IronWall</h2>
+    <p class="text-gray-400 text-sm mb-4">Enzo "IronWall" Rossi</p>
+    <div class="text-left text-gray-300 space-y-2 text-sm border-b border-gray-800 pb-4 mb-4">
+      <p><i class="fas fa-shield-alt text-[#ff7a00] mr-2 w-4"></i>Rol: <span class="text-white">Offlaner (Posición 3)</span></p>
+      <p><i class="fas fa-trophy text-[#ff7a00] mr-2 w-4"></i>Fight: <span class="text-white">92% de participación</span></p>
+      <p><i class="fas fa-star text-[#ff7a00] mr-2 w-4"></i>Héroes: <span class="text-white">Axe, Centaur Warrunner, Mars</span></p>
+      <p><i class="fas fa-flag text-[#ff7a00] mr-2 w-4"></i>País: <span class="text-white">Argentina</span></p>
+    </div>
+    <div class="mt-4 space-y-3 text-left">
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Iniciación / Blink-Dagger Combos</span>
+          <span>96%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 96%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Presión de offlane</span>
+          <span>88%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 88%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Liderazgo en Teamfight</span>
+          <span>91%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 91%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Spellweaver -->
+<div id="spellweaverModal" class="modal-overlay fixed inset-0 bg-black/85 flex items-center justify-center hidden z-50 p-4">
+  <div class="modal-content-animate bg-[#17161a] rounded-2xl shadow-2xl w-full max-w-sm p-6 relative text-center border border-gray-800">
+    <button onclick="closeModal('spellweaverModal')" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl transition">✖</button>
+    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-[#ff7a00] mb-4">
+      <img src="assets/iconoadc.webp" alt="Spellweaver" class="w-full h-full object-cover">
+    </div>
+    <h2 class="text-2xl font-bold text-white">Spellweaver</h2>
+    <p class="text-gray-400 text-sm mb-4">Andres "Spellweaver" Vega</p>
+    <div class="text-left text-gray-300 space-y-2 text-sm border-b border-gray-800 pb-4 mb-4">
+      <p><i class="fas fa-hands-helping text-[#ff7a00] mr-2 w-4"></i>Rol: <span class="text-white">Soft Support (Posición 4)</span></p>
+      <p><i class="fas fa-trophy text-[#ff7a00] mr-2 w-4"></i>Asistencias: <span class="text-white">18+ por partida</span></p>
+      <p><i class="fas fa-star text-[#ff7a00] mr-2 w-4"></i>Héroes: <span class="text-white">Earthshaker, Rubick, Mirana</span></p>
+      <p><i class="fas fa-flag text-[#ff7a00] mr-2 w-4"></i>País: <span class="text-white">Colombia</span></p>
+    </div>
+    <div class="mt-4 space-y-3 text-left">
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Gank de Líneas (Roaming)</span>
+          <span>95%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 95%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Uso de Habilidades/Robo</span>
+          <span>93%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 93%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Posicionamiento táctico</span>
+          <span>87%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 87%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ShadowGaze -->
+<div id="shadowgazeModal" class="modal-overlay fixed inset-0 bg-black/85 flex items-center justify-center hidden z-50 p-4">
+  <div class="modal-content-animate bg-[#17161a] rounded-2xl shadow-2xl w-full max-w-sm p-6 relative text-center border border-gray-800">
+    <button onclick="closeModal('shadowgazeModal')" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl transition">✖</button>
+    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-[#ff7a00] mb-4">
+      <img src="assets/iconosupp2.webp" alt="ShadowGaze" class="w-full h-full object-cover">
+    </div>
+    <h2 class="text-2xl font-bold text-white">ShadowGaze</h2>
+    <p class="text-gray-400 text-sm mb-4">Joaquin "ShadowGaze" Torres</p>
+    <div class="text-left text-gray-300 space-y-2 text-sm border-b border-gray-800 pb-4 mb-4">
+      <p><i class="fas fa-map-marked-alt text-[#ff7a00] mr-2 w-4"></i>Rol: <span class="text-white">Hard Support (Posición 5) / IGL</span></p>
+      <p><i class="fas fa-trophy text-[#ff7a00] mr-2 w-4"></i>Visión: <span class="text-white">94% de efectividad de Wards</span></p>
+      <p><i class="fas fa-star text-[#ff7a00] mr-2 w-4"></i>Héroes: <span class="text-white">Crystal Maiden, Disruptor, Oracle</span></p>
+      <p><i class="fas fa-flag text-[#ff7a00] mr-2 w-4"></i>País: <span class="text-white">Perú</span></p>
+    </div>
+    <div class="mt-4 space-y-3 text-left">
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Control de Mapa y Sentrying</span>
+          <span>96%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 96%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Sacrificio / Posicionamiento Carry</span>
+          <span>91%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 91%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Draft / Estrategia</span>
+          <span>93%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 93%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RoshanHunter -->
+<div id="roshanhunterModal" class="modal-overlay fixed inset-0 bg-black/85 flex items-center justify-center hidden z-50 p-4">
+  <div class="modal-content-animate bg-[#17161a] rounded-2xl shadow-2xl w-full max-w-sm p-6 relative text-center border border-gray-800">
+    <button onclick="closeModal('roshanhunterModal')" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl transition">✖</button>
+    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-[#ff7a00]/60 mb-4">
+      <img src="assets/iconosupp.webp" alt="RoshanHunter" class="w-full h-full object-cover">
+    </div>
+    <h2 class="text-2xl font-bold text-white">RoshanHunter</h2>
+    <p class="text-gray-400 text-sm mb-4">Mariano "RoshanHunter" Alvarez</p>
+    <span class="text-xs bg-gray-700 px-2 py-0.5 rounded-full text-gray-300 mb-4 inline-block">Suplente / Analista</span>
+    <div class="text-left text-gray-300 space-y-2 text-sm border-b border-gray-800 pb-4 mb-4 mt-2">
+      <p><i class="fas fa-users-cog text-[#ff7a00] mr-2 w-4"></i>Rol: <span class="text-white">Suplente / Analista de Draft</span></p>
+      <p><i class="fas fa-trophy text-[#ff7a00] mr-2 w-4"></i>Drafting: <span class="text-white">90% efectividad de Matchups</span></p>
+      <p><i class="fas fa-star text-[#ff7a00] mr-2 w-4"></i>Héroes favoritos: <span class="text-white">Chen, Rubick, IO</span></p>
+      <p><i class="fas fa-flag text-[#ff7a00] mr-2 w-4"></i>País: <span class="text-white">Perú</span></p>
+    </div>
+    <div class="mt-4 space-y-3 text-left">
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Lectura de Matchups</span>
+          <span>94%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 94%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Mecánicas</span>
+          <span>86%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 86%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Llamadas de Roshan timing</span>
+          <span>90%</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 90%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+<footer class="bg-[#17161a] py-8 text-center text-gray-400 border-t border-[#ff7a00]/10">
+  <p class="text-sm">© 2025 Mandarinas Gaming. Todos los derechos reservados.</p>
+  <div class="mt-2 text-xs text-gray-500">
+    <a href="#" class="hover:text-[#ff7a00] mx-1">Política de Privacidad</a> |
+    <a href="#" class="hover:text-[#ff7a00] mx-1">Términos de Servicio</a>
+  </div>
+</footer>
+
+<!-- Botón volver arriba -->
+<button id="backToTop" aria-label="Volver arriba"
+        class="fixed bottom-8 right-8 bg-[#ff7a00] text-white w-12 h-12 rounded-full flex items-center justify-center opacity-0 invisible transition-all duration-300 z-[999] shadow-lg hover:bg-[#e66c00] hover:scale-105">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+  // Modales
+  function openModal(id) {
+    document.getElementById(id).classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  // Cerrar modal al hacer click en el overlay
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) closeModal(this.id);
+    });
+  });
+  // Cerrar modal con Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay:not(.hidden)').forEach(m => closeModal(m.id));
+    }
+  });
+</script>
+
+<!-- Script compartido del sitio -->
+<script src="script.js"></script>
+</body>
+</html>
